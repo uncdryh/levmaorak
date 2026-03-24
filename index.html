@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN Подключение</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--tg-theme-bg-color, #1a1a2e);
+    color: var(--tg-theme-text-color, #fff);
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .header {
+    text-align: center;
+    padding: 30px 0 20px;
+  }
+  .logo {
+    font-size: 48px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 22px; font-weight: 700; }
+  .subtitle { font-size: 14px; opacity: 0.6; margin-top: 5px; }
+
+  .card {
+    background: var(--tg-theme-secondary-bg-color, #16213e);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .key-box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 11px;
+    font-family: monospace;
+    word-break: break-all;
+    line-height: 1.5;
+    color: #a8d8ea;
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 8px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: var(--tg-theme-text-color, #fff);
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .app-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .app-item {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+  .app-item:active { background: rgba(255,255,255,0.1); }
+  .app-icon { font-size: 28px; margin-bottom: 6px; }
+  .app-name { font-size: 13px; font-weight: 600; }
+  .app-platform { font-size: 11px; opacity: 0.5; margin-top: 2px; }
+
+  .steps { list-style: none; }
+  .steps li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .step-num {
+    min-width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .step-text { font-size: 14px; line-height: 1.5; opacity: 0.9; }
+
+  .copied {
+    text-align: center;
+    color: #4caf50;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(76, 175, 80, 0.15);
+    color: #4caf50;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4caf50;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">🛡️</div>
+  <h1>VPN Подключение</h1>
+  <p class="subtitle">Быстрая настройка за 1 минуту</p>
+</div>
+
+<!-- Статус ключа -->
+<div class="card">
+  <h2>🔑 Твой ключ</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <span class="status-badge"><span class="dot"></span> Активен</span>
+    <span id="expires" style="font-size:13px; opacity:0.6;"></span>
+  </div>
+  <div class="key-box" id="key-box">Загрузка...</div>
+  <button class="btn btn-primary" onclick="copyKey()">📋 Скопировать ключ</button>
+  <div class="copied" id="copied-msg">✅ Скопировано!</div>
+</div>
+
+<!-- Приложения -->
+<div class="card">
+  <h2>📱 Скачай приложение</h2>
+  <div class="app-list">
+    <a class="app-item" href="https://play.google.com/store/apps/details?id=com.v2ray.ang" target="_blank">
+      <div class="app-icon">🤖</div>
+      <div class="app-name">V2rayNG</div>
+      <div class="app-platform">Android</div>
+    </a>
+    <a class="app-item" href="https://apps.apple.com/app/streisand/id6450534064" target="_blank">
+      <div class="app-icon">🍎</div>
+      <div class="app-name">Streisand</div>
+      <div class="app-platform">iOS</div>
+    </a>
+  </div>
+</div>
+
+<!-- Инструкция -->
+<div class="card">
+  <h2>📖 Как подключиться</h2>
+  <ul class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-text">Скачай приложение для своего устройства выше</div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-text">Нажми кнопку <b>Скопировать ключ</b></div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-text">В приложении нажми <b>+</b> → <b>Импорт из буфера</b></div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-text">Нажми кнопку подключения — готово! 🎉</div>
+    </li>
+  </ul>
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+  tg.setHeaderColor('#1a1a2e');
+
+  // Получаем ключ от бота через initData
+  // В продакшне здесь будет запрос к вашему API
+  const urlParams = new URLSearchParams(window.location.search);
+  const key = urlParams.get('key') || 'vless://ключ-будет-здесь@server:443?type=tcp&security=reality#MyVPN';
+  const expires = urlParams.get('expires') || '';
+
+  document.getElementById('key-box').textContent = key;
+  if (expires) {
+    document.getElementById('expires').textContent = 'до ' + expires;
+  }
+
+  function copyKey() {
+    const key = document.getElementById('key-box').textContent;
+    navigator.clipboard.writeText(key).then(() => {
+      const msg = document.getElementById('copied-msg');
+      msg.style.display = 'block';
+      tg.HapticFeedback.notificationOccurred('success');
+      setTimeout(() => msg.style.display = 'none', 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
