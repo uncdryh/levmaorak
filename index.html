@@ -1,274 +1,116 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>socialcrushVPN</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: #0d0d0d;
-    color: #fff;
-    min-height: 100vh;
-    padding: 16px;
-  }
-
-  .header {
-    text-align: center;
-    padding: 24px 0 20px;
-    position: relative;
-  }
-  .header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 50%;
-    transform: translateX(-50%);
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(120,80,255,0.15) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .logo-wrap {
-    width: 72px; height: 72px;
-    background: linear-gradient(135deg, #7B2FFF, #B06AFF);
-    border-radius: 22px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 36px;
-    margin: 0 auto 14px;
-    box-shadow: 0 8px 24px rgba(123,47,255,0.4);
-  }
-  h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
-  h1 span { color: #B06AFF; }
-  .subtitle { font-size: 13px; color: #666; margin-top: 4px; }
-
-  .card {
-    background: #161616;
-    border: 1px solid #222;
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 12px;
-  }
-  .card-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: #666;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 12px;
-  }
-
-  .status-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-  }
-  .badge-active {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(52,199,89,0.12);
-    color: #34C759;
-    border-radius: 20px;
-    padding: 5px 12px;
-    font-size: 13px; font-weight: 600;
-  }
-  .dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: #34C759;
-    animation: pulse 1.5s infinite;
-  }
-  @keyframes pulse {
-    0%,100% { opacity:1; transform:scale(1); }
-    50% { opacity:0.5; transform:scale(0.8); }
-  }
-  .expires { font-size: 12px; color: #555; }
-
-  .key-box {
-    background: #0a0a0a;
-    border: 1px solid #2a2a2a;
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 10.5px;
-    font-family: 'SF Mono', monospace;
-    word-break: break-all;
-    line-height: 1.6;
-    color: #9B8AFF;
-    margin-bottom: 12px;
-    max-height: 80px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  }
-
-  .btn {
-    width: 100%;
-    padding: 15px;
-    border-radius: 14px;
-    border: none;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s;
-    margin-bottom: 8px;
-    letter-spacing: -0.2px;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, #7B2FFF, #B06AFF);
-    color: white;
-    box-shadow: 0 4px 16px rgba(123,47,255,0.35);
-  }
-  .btn-ghost {
-    background: #1e1e1e;
-    color: #aaa;
-    border: 1px solid #2a2a2a;
-  }
-  .btn:active { transform: scale(0.97); opacity: 0.9; }
-
-  .copied-msg {
-    text-align: center;
-    color: #34C759;
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: -4px;
-    margin-bottom: 8px;
-    display: none;
-  }
-
-  /* Приложение */
-  .app-card {
-    background: #161616;
-    border: 1px solid #222;
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    text-decoration: none;
-    color: inherit;
-    transition: all 0.15s;
-  }
-  .app-card:active { background: #1e1e1e; }
-  .app-icon-wrap {
-    width: 52px; height: 52px;
-    background: linear-gradient(135deg, #7B2FFF, #B06AFF);
-    border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 26px;
-    flex-shrink: 0;
-  }
-  .app-info { flex: 1; }
-  .app-name { font-size: 16px; font-weight: 700; }
-  .app-desc { font-size: 12px; color: #666; margin-top: 2px; }
-  .app-stores { display: flex; gap: 6px; margin-top: 8px; }
-  .store-badge {
-    background: #222;
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #aaa;
-  }
-  .arrow { color: #444; font-size: 18px; }
-
-  /* Шаги */
-  .steps { list-style: none; }
-  .steps li {
-    display: flex; gap: 14px;
-    margin-bottom: 16px;
-    align-items: flex-start;
-  }
-  .step-num {
-    min-width: 28px; height: 28px;
-    background: linear-gradient(135deg, #7B2FFF, #B06AFF);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 800;
-    flex-shrink: 0;
-  }
-  .step-text { font-size: 14px; line-height: 1.6; color: #ccc; padding-top: 3px; }
-  .step-text b { color: #fff; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>socialcrushVPN</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+<div class="wrap">
 
-<div class="header">
-  <div class="logo-wrap">🌐</div>
-  <h1>socialcrush<span>VPN</span></h1>
-  <p class="subtitle">Быстро · Надёжно · Без ограничений</p>
-</div>
-
-<!-- Ключ -->
-<div class="card">
-  <div class="card-title">🔑 Твой ключ</div>
-  <div class="status-row">
-    <span class="badge-active"><span class="dot"></span>Активен</span>
-    <span class="expires" id="expires"></span>
-  </div>
-  <div class="key-box" id="key-box">Загрузка ключа...</div>
-  <button class="btn btn-primary" onclick="copyKey()">📋 Скопировать ключ</button>
-  <div class="copied-msg" id="copied-msg">✅ Ключ скопирован!</div>
-</div>
-
-<!-- Приложение -->
-<div class="card-title" style="padding: 0 4px 8px; font-size:13px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:0.8px;">📱 Приложение</div>
-<a class="app-card" href="https://happplus.app" target="_blank">
-  <div class="app-icon-wrap">⚡</div>
-  <div class="app-info">
-    <div class="app-name">Happ Plus</div>
-    <div class="app-desc">Лучшее приложение для VPN</div>
-    <div class="app-stores">
-      <span class="store-badge">App Store</span>
-      <span class="store-badge">Google Play</span>
+  <!-- ШАПКА -->
+  <div class="header">
+    <div class="logo-wrap">
+      <img src="logo.gif" alt="socialcrushVPN">
     </div>
+    <div class="brand">SOCIALCRUSH VPN</div>
+    <div class="tagline">Свобода · Скорость · Приватность</div>
   </div>
-  <div class="arrow">›</div>
-</a>
 
-<!-- Инструкция -->
-<div class="card">
-  <div class="card-title">📖 Как подключиться</div>
-  <ul class="steps">
-    <li>
-      <div class="step-num">1</div>
-      <div class="step-text">Скачай <b>Happ Plus</b> из App Store или Google Play</div>
-    </li>
-    <li>
-      <div class="step-num">2</div>
-      <div class="step-text">Нажми <b>Скопировать ключ</b> выше</div>
-    </li>
-    <li>
-      <div class="step-num">3</div>
-      <div class="step-text">В Happ Plus нажми <b>+</b> → <b>Вставить из буфера</b></div>
-    </li>
-    <li>
-      <div class="step-num">4</div>
-      <div class="step-text">Нажми <b>Подключиться</b> — готово! 🎉</div>
-    </li>
-  </ul>
+  <!-- КЛЮЧ -->
+  <div class="card">
+    <div class="card-label">Твой ключ</div>
+    <div class="status-row">
+      <div class="badge">
+        <div class="dot"></div>
+        Активен
+      </div>
+      <div class="expires" id="expires"></div>
+    </div>
+    <div class="key-box">
+      <div class="key-type">VLESS · REALITY</div>
+      <div class="key-text" id="key-text">Загрузка...</div>
+    </div>
+    <button class="btn btn-primary" onclick="copyKey()">Скопировать ключ</button>
+    <div class="copied-msg" id="copied-msg"></div>
+  </div>
+
+  <!-- ПРИЛОЖЕНИЕ -->
+  <div class="card">
+    <div class="card-label">Приложение</div>
+    <a class="app-link" href="https://happplus.app" target="_blank">
+      <div class="app-icon">⚡</div>
+      <div class="app-info">
+        <div class="app-name">Happ Plus</div>
+        <div class="app-sub">Рекомендуемое приложение</div>
+        <div class="stores">
+          <span class="store">App Store</span>
+          <span class="store">Google Play</span>
+        </div>
+      </div>
+      <div class="app-arr">›</div>
+    </a>
+  </div>
+
+  <!-- ИНСТРУКЦИЯ -->
+  <div class="card">
+    <div class="card-label">Как подключиться</div>
+    <ul class="steps">
+      <li class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <div class="step-title">Скачай Happ Plus</div>
+          <div class="step-desc">App Store или Google Play — поиск "Happ Plus"</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <div class="step-title">Скопируй ключ</div>
+          <div class="step-desc">Нажми кнопку выше — ключ скопируется автоматически</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <div class="step-title">Вставь в приложение</div>
+          <div class="step-desc">Нажми + → Импорт из буфера обмена</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <div class="step-title">Подключись</div>
+          <div class="step-desc">Нажми кнопку подключения — готово! 🔥</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="footer">socialcrushvpn · encrypted · private</div>
+
 </div>
-
 <script>
   const tg = window.Telegram.WebApp;
   tg.expand();
-  tg.setBackgroundColor('#0d0d0d');
-  tg.setHeaderColor('#0d0d0d');
+  tg.setBackgroundColor('#FF4500');
+  tg.setHeaderColor('#FF4500');
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const key = urlParams.get('key') || 'vless://ключ-будет-здесь@server:443?type=tcp&security=reality#socialcrushVPN';
-  const expires = urlParams.get('expires') || '';
+  const p = new URLSearchParams(window.location.search);
+  const key = p.get('key') || 'vless://uuid@server:443?type=tcp&security=reality&sni=google.com#socialcrushVPN';
+  const expires = p.get('expires') || '';
 
-  document.getElementById('key-box').textContent = key;
-  if (expires) {
-    document.getElementById('expires').textContent = 'до ' + expires;
-  }
+  document.getElementById('key-text').textContent = key;
+  if (expires) document.getElementById('expires').textContent = 'до ' + expires;
 
   function copyKey() {
     navigator.clipboard.writeText(key).then(() => {
       const msg = document.getElementById('copied-msg');
-      msg.style.display = 'block';
+      msg.textContent = '✓ Ключ скопирован!';
       tg.HapticFeedback.notificationOccurred('success');
-      setTimeout(() => msg.style.display = 'none', 2500);
+      setTimeout(() => msg.textContent = '', 2500);
     });
   }
 </script>

@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --orange: #FF4500;
+  --orange-light: #FF6A33;
+  --orange-dark: #CC3700;
+  --black: #0f0f0f;
+  --card-bg: #1a1a1a;
+  --card-border: #2a2a2a;
+  --text: #111111;
+  --text-light: #333;
+  --muted: #666;
+  --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--orange);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+/* ─── HEADER ─── */
+.header {
+  text-align: center;
+  padding: 32px 0 24px;
+}
+
+.logo-wrap {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 16px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--orange);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.3),
+    0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 4px;
+  color: var(--black);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.tagline {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--black);
+  opacity: 0.5;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ─── КАРТОЧКИ ─── */
+.card {
+  background: var(--black);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  animation: slideUp 0.4s ease both;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* ─── СТАТУС ─── */
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,69,0,0.15);
+  color: var(--orange);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  position: relative;
+  flex-shrink: 0;
+}
+.dot::after {
+  content: '';
+  position: absolute; inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--orange);
+  animation: ping 2s ease-out infinite;
+}
+@keyframes ping {
+  0%  { transform: scale(1); opacity: 0.8; }
+  100%{ transform: scale(2.4); opacity: 0; }
+}
+
+.expires {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* ─── КЛЮЧ ─── */
+.key-box {
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.key-type {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--orange);
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.key-text {
+  font-family: 'Courier New', monospace;
+  font-size: 10.5px;
+  color: #777;
+  word-break: break-all;
+  line-height: 1.7;
+  max-height: 58px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/* ─── КНОПКИ ─── */
+.btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.1s;
+  margin-bottom: 8px;
+}
+.btn:active { transform: scale(0.98); opacity: 0.9; }
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--black);
+  box-shadow: 0 4px 18px rgba(255,69,0,0.4);
+}
+
+.btn-ghost {
+  background: #222;
+  color: #888;
+  border: 1px solid #2a2a2a;
+}
+
+.copied-msg {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: 1px;
+  height: 18px;
+  margin-bottom: 4px;
+}
+
+/* ─── ПРИЛОЖЕНИЕ ─── */
+.app-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--white);
+  padding: 4px 0;
+}
+.app-link:active { opacity: 0.8; }
+
+.app-icon {
+  width: 56px; height: 56px;
+  background: var(--orange);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(255,69,0,0.35);
+}
+
+.app-info { flex: 1; }
+.app-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.app-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.stores { display: flex; gap: 6px; }
+.store {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--orange);
+  border: 1.5px solid rgba(255,69,0,0.35);
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+.app-arr { font-size: 24px; color: #333; }
+
+/* ─── ШАГИ ─── */
+.steps { list-style: none; }
+
+.step {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #1e1e1e;
+  align-items: flex-start;
+}
+.step:last-child { border-bottom: none; padding-bottom: 0; }
+
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  color: var(--orange);
+  line-height: 1;
+  min-width: 26px;
+}
+
+.step-body {}
+.step-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 3px;
+  letter-spacing: 0.3px;
+}
+.step-desc {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center;
+  padding-top: 24px;
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
